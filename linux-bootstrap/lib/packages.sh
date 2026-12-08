@@ -168,6 +168,7 @@ AUR_PACKAGES=(
     heroic-games-launcher-bin
     protonplus
     rime-ice-git
+    spotifast-bin
     trashy
     wayscriber-bin
     winboat-bin
