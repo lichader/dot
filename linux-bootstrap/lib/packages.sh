@@ -172,6 +172,7 @@ AUR_PACKAGES=(
     trashy
     wayscriber-bin
     winboat-bin
+    zapfast-bin
 )
 
 OFFICIAL_PACKAGES=(
