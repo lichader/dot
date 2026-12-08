@@ -40,6 +40,7 @@ hl.window_rule({ match = { class = "^(md.obsidian.Obsidian)$" }, workspace = "9"
 
 hl.window_rule({ match = { class = "^(discord)$" }, workspace = "10" })
 hl.window_rule({ match = { class = "^(org.telegram.desktop)$" }, workspace = "10" })
+hl.window_rule({ match = { class = "^(zapfast)$" }, workspace = "10" })
 hl.window_rule({ match = { class = "(?i)spotify" }, workspace = "10" })
 hl.window_rule({ match = { class = "^(spotifast)$" }, workspace = "10" })
 hl.window_rule({ match = { class = "(?i)wechat" }, workspace = "10" })
