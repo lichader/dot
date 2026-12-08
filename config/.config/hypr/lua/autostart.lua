@@ -60,5 +60,5 @@ hl.on("hyprland.start", function()
 		"obsidian --enable-features=UseOzonePlatform,WaylandWindowDecorations --ozone-platform=wayland --enable-wayland-ime"
 	)
 	hl.exec_cmd("Telegram")
-	hl.exec_cmd("spotify")
+	hl.exec_cmd("spotifast")
 end)
