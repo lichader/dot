@@ -14,7 +14,7 @@ local noctaliaIpc = "noctalia msg "
 hl.bind(mod .. " + T", hl.dsp.exec_cmd(progs.terminal))
 hl.bind(mod .. " + E", hl.dsp.exec_cmd(progs.file_manager))
 hl.bind(modShift .. " + E", hl.dsp.exec_cmd(progs.gui_file_manager))
-hl.bind(mod .. " + B", hl.dsp.exec_cmd(progs.browser))
+hl.bind(mod .. " + W", hl.dsp.exec_cmd(progs.browser))
 hl.bind(mod .. " + Y", hl.dsp.exec_cmd(progs.task_manager))
 hl.bind(mod .. " + V", hl.dsp.exec_cmd(noctaliaIpc .. "panel-toggle clipboard"))
 
@@ -30,7 +30,7 @@ hl.bind(modShift .. " + N", hl.dsp.exec_cmd(noctaliaIpc .. "panel-toggle session
 -- Screenshots / overlay
 ----------------------------------------------------------------------
 hl.bind(modShift .. " + S", hl.dsp.exec_cmd('grim -g "$(slurp)" - | swappy -f -'))
-hl.bind(modShift .. " + A", hl.dsp.exec_cmd("grim - | swappy -f -"))
+hl.bind(modShift .. " + P", hl.dsp.exec_cmd("grim - | swappy -f -"))
 hl.bind(modShift .. " + D", hl.dsp.exec_cmd("wayscriber --daemon-toggle"))
 
 ----------------------------------------------------------------------
@@ -78,6 +78,12 @@ for i = 1, 10 do
 	local key = i % 10 -- 10 maps to key 0
 	hl.bind(mod .. " + " .. key, hl.dsp.focus({ workspace = i }))
 	hl.bind(modShift .. " + " .. key, hl.dsp.window.move({ workspace = i }))
+end
+
+-- Workspaces 11/12, named "a"/"b" (side monitor)
+for i, key in ipairs({ "a", "b" }) do
+	hl.bind(mod .. " + " .. key, hl.dsp.focus({ workspace = 10 + i }))
+	hl.bind(modShift .. " + " .. key, hl.dsp.window.move({ workspace = 10 + i }))
 end
 
 -- Scroll through workspaces

@@ -12,11 +12,14 @@ hl.workspace_rule({ workspace = "2", monitor = "DP-1", persistent = true })
 hl.workspace_rule({ workspace = "3", monitor = "DP-1", persistent = true })
 hl.workspace_rule({ workspace = "4", monitor = "DP-1", persistent = true })
 hl.workspace_rule({ workspace = "5", monitor = "DP-1", persistent = true })
-hl.workspace_rule({ workspace = "6", monitor = "HDMI-A-1", persistent = true })
-hl.workspace_rule({ workspace = "7", monitor = "HDMI-A-1", persistent = true })
+hl.workspace_rule({ workspace = "6", monitor = "DP-1", persistent = true })
+hl.workspace_rule({ workspace = "7", monitor = "DP-1", persistent = true })
 hl.workspace_rule({ workspace = "8", monitor = "HDMI-A-1", persistent = true })
 hl.workspace_rule({ workspace = "9", monitor = "HDMI-A-1", persistent = true })
 hl.workspace_rule({ workspace = "10", monitor = "HDMI-A-1", persistent = true })
+-- 11/12 are shown as "a"/"b" (bound to SUPER+A/B); numeric ids keep them sorted after 10.
+hl.workspace_rule({ workspace = "11", monitor = "HDMI-A-1", persistent = true, default_name = "a" })
+hl.workspace_rule({ workspace = "12", monitor = "HDMI-A-1", persistent = true, default_name = "b" })
 
 ----------------------------------------------------------------------
 -- App -> workspace assignment
@@ -32,20 +35,20 @@ hl.window_rule({ match = { class = "^(lutris)$" }, workspace = "5" })
 hl.window_rule({ match = { class = "^(com.vysp3r.ProtonPlus)$" }, workspace = "5" })
 
 -- Comms / notes
-hl.window_rule({ match = { class = "(?i)slack" }, workspace = "6" })
-hl.window_rule({ match = { class = "^(md.obsidian.Obsidian)$" }, workspace = "7" })
+hl.window_rule({ match = { class = "(?i)slack" }, workspace = "8" })
+hl.window_rule({ match = { class = "^(md.obsidian.Obsidian)$" }, workspace = "9" })
 
-hl.window_rule({ match = { class = "^(discord)$" }, workspace = "8" })
-hl.window_rule({ match = { class = "^(org.telegram.desktop)$" }, workspace = "8" })
-hl.window_rule({ match = { class = "(?i)spotify" }, workspace = "8" })
-hl.window_rule({ match = { class = "(?i)wechat" }, workspace = "8" })
+hl.window_rule({ match = { class = "^(discord)$" }, workspace = "10" })
+hl.window_rule({ match = { class = "^(org.telegram.desktop)$" }, workspace = "10" })
+hl.window_rule({ match = { class = "(?i)spotify" }, workspace = "10" })
+hl.window_rule({ match = { class = "(?i)wechat" }, workspace = "10" })
 
--- Chrome PWAs on workspace 9
-hl.window_rule({ match = { class = "^(chrome-www.reddit.com__-Default)$" }, workspace = "9" })
-hl.window_rule({ match = { class = "^(chrome-x.com__home-Default)$" }, workspace = "9" })
-hl.window_rule({ match = { class = "^(chrome-instapaper.com__u-Default)$" }, workspace = "9" })
-hl.window_rule({ match = { class = "^(chrome-www.xiaohongshu.com__explore-Default)$" }, workspace = "9" })
-hl.window_rule({ match = { class = "^(chrome-www.youtube.com__-Default)$" }, workspace = "9" })
+-- Chrome PWAs on workspace 10
+hl.window_rule({ match = { class = "^(chrome-www.reddit.com__-Default)$" }, workspace = "10" })
+hl.window_rule({ match = { class = "^(chrome-x.com__home-Default)$" }, workspace = "10" })
+hl.window_rule({ match = { class = "^(chrome-instapaper.com__u-Default)$" }, workspace = "10" })
+hl.window_rule({ match = { class = "^(chrome-www.xiaohongshu.com__explore-Default)$" }, workspace = "10" })
+hl.window_rule({ match = { class = "^(chrome-www.youtube.com__-Default)$" }, workspace = "10" })
 
 ----------------------------------------------------------------------
 -- XWayland dragging fix: ignore focus on empty-class, empty-title floats.

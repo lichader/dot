@@ -54,7 +54,7 @@ hl.on("hyprland.start", function()
 	hl.exec_cmd("[workspace 1 silent] " .. progs.browser)
 	hl.exec_cmd("[workspace 2 silent] ghostty -e herdr")
 	hl.exec_cmd("[workspace 5 silent] steam")
-	hl.exec_cmd("[workspace 6 silent] " .. progs.task_manager)
+	hl.exec_cmd("[workspace 8 silent] " .. progs.task_manager)
 
 	hl.exec_cmd(
 		"obsidian --enable-features=UseOzonePlatform,WaylandWindowDecorations --ozone-platform=wayland --enable-wayland-ime"
