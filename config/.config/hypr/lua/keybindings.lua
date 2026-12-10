@@ -34,11 +34,6 @@ hl.bind(modShift .. " + P", hl.dsp.exec_cmd("grim - | swappy -f -"))
 hl.bind(modShift .. " + D", hl.dsp.exec_cmd("wayscriber --daemon-toggle"))
 
 ----------------------------------------------------------------------
--- Quick web apps (Chrome PWA mode)
-----------------------------------------------------------------------
-hl.bind(modShift .. " + Q", hl.dsp.exec_cmd("google-chrome-stable --app=https://chatgpt.com/"))
-
-----------------------------------------------------------------------
 -- Groups
 ----------------------------------------------------------------------
 hl.bind(modShift .. " + G", hl.dsp.group.toggle())
