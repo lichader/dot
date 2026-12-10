@@ -183,6 +183,13 @@ enable_daemon = true
 [shell]
 polkit_agent = true
 
+    [shell.launcher.dmenu.entry.webapp-claude]
+    label = "Claude"
+    global = true
+    glyph = "sparkles"
+    command = "printf '%s\\n' Claude"
+    exec = "helium-browser --app=https://claude.ai/new"
+
     [shell.launcher.dmenu.entry.webapp-chatgpt]
     label = "ChatGPT"
     global = true
