@@ -275,6 +275,18 @@ connect_tailscale() {
     verify_nas_dns
 }
 
+enable_syncthing() {
+    printf '\nSyncthing\n'
+
+    if [[ "$DRY_RUN" != true ]] \
+        && systemctl --user is-enabled syncthing.service >/dev/null 2>&1; then
+        printf '  syncthing.service is already enabled.\n'
+        return 0
+    fi
+
+    run systemctl --user enable --now syncthing.service
+}
+
 main() {
     parse_arguments "$@"
     validate_environment
@@ -287,6 +299,7 @@ main() {
     connect_tailscale
     configure_github
     deploy_private_config
+    enable_syncthing
 
     printf '\nPost-install setup complete.\n'
 }

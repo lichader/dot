@@ -390,6 +390,8 @@ grep -Fq 'lichader/post-setup-config' <<<"$post_install_output" \
     || fail "post-install dry run omits the post-setup repository"
 grep -Fq 'stow --dir' <<<"$post_install_output" \
     || fail "post-install dry run omits private Git deployment"
+grep -Fq 'systemctl --user enable --now syncthing.service' <<<"$post_install_output" \
+    || fail "post-install dry run omits the Syncthing user service"
 
 tailscale_line="$(grep -nFm1 'sudo tailscale up' <<<"$post_install_output")"
 dns_accept_line="$(grep -nFm1 'sudo tailscale set --accept-dns=true' <<<"$post_install_output")"
