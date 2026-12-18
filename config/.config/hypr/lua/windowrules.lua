@@ -166,6 +166,9 @@ hl.window_rule({
 	move = { "monitor_w*0.78", "monitor_h*0.58" },
 })
 
+-- Crustyfin PIP
+hl.window_rule({ match = { class = "^(com.crustyfin.pip)$" }, float = true, pin = true })
+
 ----------------------------------------------------------------------
 -- Noctalia shell surfaces
 ----------------------------------------------------------------------
