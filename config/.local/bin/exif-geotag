@@ -1,0 +1,59 @@
+#!/usr/bin/env bash
+# Write GPS coordinates to photos, skipping any that already have a location.
+set -euo pipefail
+
+if (($# < 2)); then
+    echo "Usage: ${0##*/} \"LATITUDE, LONGITUDE\" PHOTO..." >&2
+    echo "Example: ${0##*/} \"-37.8136, 144.9631\" *.jpg" >&2
+    exit 1
+fi
+
+number='-?[0-9]{1,3}(\.[0-9]+)?'
+if ! [[ "$1" =~ ^[[:space:]]*($number)[[:space:]]*,[[:space:]]*($number)[[:space:]]*$ ]]; then
+    echo "Not a \"latitude, longitude\" pair: $1" >&2
+    exit 1
+fi
+latitude="${BASH_REMATCH[1]}"
+longitude="${BASH_REMATCH[3]}"
+shift
+
+# Convert decimal degrees to the degrees/minutes/seconds fractions EXIF uses.
+# Fails if the value is beyond the given limit.
+to_dms() {
+    LC_ALL=C awk -v value="$1" -v limit="$2" 'BEGIN {
+        if (value < 0) value = -value
+        if (value > limit) exit 1
+        units = int(value * 36000000 + 0.5)
+        degrees = int(units / 36000000)
+        units -= degrees * 36000000
+        minutes = int(units / 600000)
+        printf "%d/1 %d/1 %d/10000\n", degrees, minutes, units - minutes * 600000
+    }'
+}
+
+if ! latitude_dms="$(to_dms "$latitude" 90)" || ! longitude_dms="$(to_dms "$longitude" 180)"; then
+    echo "Out of range (latitude is -90 to 90, longitude is -180 to 180): $latitude, $longitude" >&2
+    exit 1
+fi
+[[ "$latitude" == -* ]] && latitude_ref=S || latitude_ref=N
+[[ "$longitude" == -* ]] && longitude_ref=W || longitude_ref=E
+
+status=0
+for photo in "$@"; do
+    tags="$(exiv2 -PEXk "$photo" 2>/dev/null || true)"
+    if [[ "$tags" == *GPSLatitude* ]]; then
+        echo "skipped (already has a location): $photo"
+    elif exiv2 -k \
+        -M "set Exif.GPSInfo.GPSVersionID Byte 2 3 0 0" \
+        -M "set Exif.GPSInfo.GPSLatitudeRef Ascii $latitude_ref" \
+        -M "set Exif.GPSInfo.GPSLatitude Rational $latitude_dms" \
+        -M "set Exif.GPSInfo.GPSLongitudeRef Ascii $longitude_ref" \
+        -M "set Exif.GPSInfo.GPSLongitude Rational $longitude_dms" \
+        "$photo"; then
+        echo "updated: $photo"
+    else
+        echo "failed: $photo" >&2
+        status=1
+    fi
+done
+exit "$status"
