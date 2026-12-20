@@ -30,3 +30,4 @@ Temporary Items
 .project
 **/.settings/**
 **/bin/**
+!/config/.local/bin/**

@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+# Set the EXIF UTC offset to Melbourne's, leaving the recorded date/time as is.
+set -euo pipefail
+
+if (($# == 0)); then
+    echo "Usage: ${0##*/} PHOTO..." >&2
+    exit 1
+fi
+
+# Each EXIF timestamp and the offset tag that belongs to it.
+pairs=(
+    "Exif.Photo.DateTimeOriginal Exif.Photo.OffsetTimeOriginal"
+    "Exif.Photo.DateTimeDigitized Exif.Photo.OffsetTimeDigitized"
+    "Exif.Image.DateTime Exif.Photo.OffsetTime"
+)
+
+status=0
+for photo in "$@"; do
+    edits=()
+    for pair in "${pairs[@]}"; do
+        read -r time_tag offset_tag <<<"$pair"
+        value="$(exiv2 -K "$time_tag" -Pv "$photo" 2>/dev/null || true)"
+        [[ "$value" =~ ^([0-9]{4}):([0-9]{2}):([0-9]{2})\ ([0-9:]{8}) ]] || continue
+        local_time="${BASH_REMATCH[1]}-${BASH_REMATCH[2]}-${BASH_REMATCH[3]} ${BASH_REMATCH[4]}"
+        offset="$(TZ=Australia/Melbourne date -d "$local_time" +%:z)" || continue
+        edits+=(-M "set $offset_tag Ascii $offset")
+    done
+    if ((${#edits[@]} == 0)); then
+        echo "skipped (no EXIF date): $photo" >&2
+        status=1
+    elif exiv2 -k "${edits[@]}" "$photo"; then
+        echo "updated: $photo"
+    else
+        echo "failed: $photo" >&2
+        status=1
+    fi
+done
+exit "$status"

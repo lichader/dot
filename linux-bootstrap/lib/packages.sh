@@ -134,6 +134,7 @@ GUI_APPLICATION_PACKAGES=(
 CLI_PACKAGES=(
     bind
     distrobox
+    exiv2
     gphoto2
     htop
     less
