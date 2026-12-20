@@ -44,7 +44,7 @@ if [[ -d "$HOME/Android/Sdk" ]]; then
 fi
 
 # --------- PATH -------
-export PATH="$HOME/.local/bin:$PNPM_HOME:$CARGO_HOME/bin:$GOPATH/bin:$PATH"
+export PATH="$HOME/.local/bin:$HOME/dot/config/.local/bin:$PNPM_HOME:$CARGO_HOME/bin:$GOPATH/bin:$PATH"
 # SDK platform-tools comes before /usr/bin so its adb wins over Arch's
 # android-tools adb; mixing the two makes them restart each other's server.
 if [[ -n "${ANDROID_HOME:-}" ]]; then
