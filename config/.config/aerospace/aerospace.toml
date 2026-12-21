@@ -77,13 +77,6 @@ alt-shift-l = 'move right'
 #alt-h = 'split horizontal'
 #alt-v = 'split vertical'
 
-alt-shift-q = ['workspace 9', 'exec-and-forget open -na "Google Chrome" --args --app="https://claude.ai/new"']
-alt-shift-e = ['workspace 9', 'exec-and-forget open -na "Google Chrome" --args --app="https://www.reddit.com/"']
-alt-shift-x = ['workspace 9', 'exec-and-forget open -na "Google Chrome" --args --app="https://x.com/home"']
-alt-shift-i = ['workspace 9', 'exec-and-forget open -na "Google Chrome" --args --app="https://instapaper.com/u"']
-alt-shift-o = ['workspace 9', 'exec-and-forget open -na "Google Chrome" --args --app="https://www.xiaohongshu.com/explore"']
-alt-shift-y = ['workspace 9', 'exec-and-forget open -na "Google Chrome" --args --app="https://www.youtube.com"']
-
 alt-y = 'exec-and-forget open -na "Ghostty" --args -e btop'
 
 alt-shift-c = 'close'
@@ -113,7 +106,9 @@ alt-6 = 'workspace 6'
 alt-7 = 'workspace 7'
 alt-8 = 'workspace 8'
 alt-9 = 'workspace 9'
-alt-0 = 'workspace 0'
+alt-0 = 'workspace 10'
+alt-a = 'workspace a'
+alt-b = 'workspace b'
 
 alt-shift-1 = 'move-node-to-workspace 1'
 alt-shift-2 = 'move-node-to-workspace 2'
@@ -124,7 +119,9 @@ alt-shift-6 = 'move-node-to-workspace 6'
 alt-shift-7 = 'move-node-to-workspace 7'
 alt-shift-8 = 'move-node-to-workspace 8'
 alt-shift-9 = 'move-node-to-workspace 9'
-alt-shift-0 = 'move-node-to-workspace 0'
+alt-shift-0 = 'move-node-to-workspace 10'
+alt-shift-a = 'move-node-to-workspace a'
+alt-shift-b = 'move-node-to-workspace b'
 
 ctrl-alt-h = 'focus-monitor left'
 ctrl-alt-l= 'focus-monitor right'
@@ -141,16 +138,18 @@ enter = 'mode main'
 esc = 'mode main'
 
 [workspace-to-monitor-force-assignment]
-0 = 'main'
 1 = 'main'
 2 = 'main'
 3 = 'main'
 4 = 'main'
 5 = 'main'
-6 = 'secondary'
-7 = 'secondary'
+6 = 'main'
+7 = 'main'
 8 = 'secondary'
 9 = 'secondary'
+10 = 'secondary'
+a = 'secondary'
+b = 'secondary'
 
 
 # Picture in Picture mode
@@ -207,18 +206,13 @@ if.app-id = 'com.crossutility.quantumult-x'
 run = 'layout floating'
 check-further-callbacks = true
 
-[[on-window-detected]]
-if.app-id = 'com.vinx2.vintrace'
-run = 'layout floating'
-check-further-callbacks = true
-
 # Workspace allocations
 
-# workspace 0
+# workspace 10
 ## Chrome apps: Excalidraw
 [[on-window-detected]]
 if.app-id = 'com.google.Chrome.app.kmcnjdcipmgchfndpapkoecbidofdpbc'
-run = 'move-node-to-workspace 0'
+run = 'move-node-to-workspace 10'
 
 # workspace 1
 [[on-window-detected]]
@@ -227,10 +221,6 @@ if.during-aerospace-startup = true
 run = 'move-node-to-workspace 1'
 
 # workspace 2
-[[on-window-detected]]
-if.app-id = 'com.github.wez.wezterm'
-run = 'move-node-to-workspace 2'
-
 [[on-window-detected]]
 if.app-id = 'com.mitchellh.ghostty'
 if.during-aerospace-startup = true
@@ -241,41 +231,56 @@ run = 'move-node-to-workspace 2'
 if.app-id = 'com.jetbrains.intellij'
 run = 'move-node-to-workspace 3'
 
-# workspace 4, 5, free estate for any apps
+# workspace 5
+[[on-window-detected]]
+if.app-id = 'com.valvesoftware.steam'
+run = 'move-node-to-workspace 5'
 
-# workspace 6 for any work related apps
+# workspace 4 is free for any apps
+
+# workspace 8
 [[on-window-detected]]
 if.app-id = 'com.tinyspeck.slackmacgap'
-run = 'move-node-to-workspace 6'
-
-[[on-window-detected]]
-if.app-id = 'com.guidedways.TodoMac'
-run = 'move-node-to-workspace 6'
+run = 'move-node-to-workspace 8'
 
 [[on-window-detected]]
 if.app-id = 'com.google.Chrome.app.kjgfgldnnfoeklkmfkjfagphfepbbdan'
-run = 'move-node-to-workspace 6'
+run = 'move-node-to-workspace 8'
 
-[[on-window-detected]]
-if.app-id = 'com.flexibits.fantastical2.mac'
-run = 'move-node-to-workspace 6'
-
-# workspace 7 for notes
+# workspace 7
 [[on-window-detected]]
 if.app-id = 'com.apple.Safari'
 run = 'move-node-to-workspace 7'
 
+# workspace 9 for notes
 [[on-window-detected]]
 if.app-id = 'md.obsidian'
-run = 'move-node-to-workspace 7'
+run = 'move-node-to-workspace 9'
+
+# workspace 10 for chat and media
+[[on-window-detected]]
+if.app-id = 'com.hnc.Discord'
+run = 'move-node-to-workspace 10'
+
+[[on-window-detected]]
+if.app-id = 'me.paolino.fastsapp'
+run = 'move-node-to-workspace 10'
+
+[[on-window-detected]]
+if.app-id = 'ru.keepcoder.Telegram'
+run = 'move-node-to-workspace 10'
+
+[[on-window-detected]]
+if.app-id = 'rocks.spotifast.Spotifast'
+run = 'move-node-to-workspace 10'
 
 [[on-window-detected]]
 if.app-id = 'com.spotify.client'
-run = 'move-node-to-workspace 8'
+run = 'move-node-to-workspace 10'
 
 [[on-window-detected]]
 if.app-id = 'com.tencent.xinWeChat'
-run = 'move-node-to-workspace 8'
+run = 'move-node-to-workspace 10'
 
 [[on-window-detected]]
 if.app-id = 'net.whatsapp.WhatsApp'
