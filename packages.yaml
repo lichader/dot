@@ -364,6 +364,14 @@ packages:
       brew:
         formula: [shellcheck]
 
+  spotifast:
+    type: app
+    arch:
+      aur: [spotifast-bin]
+    macos:
+      brew:
+        cask: [crmne/tap/spotifast]
+
   slack:
     type: app
     arch:
@@ -507,6 +515,14 @@ packages:
     macos:
       brew:
         formula: [worktrunk]
+
+  zapfast:
+    type: app
+    arch:
+      aur: [zapfast-bin]
+    macos:
+      brew:
+        cask: [crmne/tap/zapfast]
 
   yazi:
     type: cli
