@@ -524,6 +524,14 @@ packages:
       brew:
         formula: [yt-dlp]
 
+  yq:
+    type: cli
+    arch:
+      pacman: [go-yq]
+    macos:
+      brew:
+        formula: [yq]
+
   zoxide:
     type: cli
     arch:
