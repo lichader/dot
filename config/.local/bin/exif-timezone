@@ -1,10 +1,12 @@
 #!/usr/bin/env bash
 # Set the EXIF UTC offset to a timezone's, leaving the recorded date/time as is.
+# MOV videos are assumed to hold local time in their UTC dates, as Fujifilm
+# cameras record them, so those dates are converted to real UTC.
 set -euo pipefail
 
 if (($# < 2)); then
-    echo "Usage: ${0##*/} TIMEZONE PHOTO..." >&2
-    echo "Example: ${0##*/} Australia/Melbourne *.jpg" >&2
+    echo "Usage: ${0##*/} TIMEZONE FILE..." >&2
+    echo "Example: ${0##*/} Australia/Melbourne *.jpg *.MOV" >&2
     exit 1
 fi
 
@@ -23,8 +25,45 @@ pairs=(
     "Exif.Image.DateTime Exif.Photo.OffsetTime"
 )
 
+fix_video() {
+    local video="$1" value local_time offset shift
+    # CreationDate carries its own offset, so its presence means the dates are
+    # already right. Shifting them again would corrupt them.
+    if ! value="$(exiftool -s3 -CreationDate "$video")"; then
+        echo "failed: $video" >&2
+        return 1
+    elif [[ -n "$value" ]]; then
+        echo "skipped (already has a timezone): $video"
+        return
+    fi
+
+    value="$(exiftool -s3 -QuickTime:CreateDate "$video")"
+    if ! [[ "$value" =~ ^([0-9]{4}):([0-9]{2}):([0-9]{2})\ ([0-9:]{8})$ ]] || [[ "$value" == 0000:* ]]; then
+        echo "skipped (no creation date): $video" >&2
+        return 1
+    fi
+    local_time="${BASH_REMATCH[1]}-${BASH_REMATCH[2]}-${BASH_REMATCH[3]} ${BASH_REMATCH[4]}"
+    # UTC is local time minus the offset.
+    if offset="$(TZ="$timezone" date -d "$local_time" +%:z)" &&
+        { [[ "$offset" == +* ]] && shift="-=${offset#+}" || shift="+=${offset#-}"; } &&
+        exiftool -q -P -overwrite_original \
+            "-QuickTime:CreateDate$shift" "-QuickTime:ModifyDate$shift" \
+            "-QuickTime:TrackCreateDate$shift" "-QuickTime:TrackModifyDate$shift" \
+            "-QuickTime:MediaCreateDate$shift" "-QuickTime:MediaModifyDate$shift" \
+            "-Keys:CreationDate=$value$offset" "$video"; then
+        echo "updated: $video"
+    else
+        echo "failed: $video" >&2
+        return 1
+    fi
+}
+
 status=0
 for photo in "$@"; do
+    if [[ "$photo" == *.[mM][oO][vV] ]]; then
+        fix_video "$photo" || status=1
+        continue
+    fi
     edits=()
     for pair in "${pairs[@]}"; do
         read -r time_tag offset_tag <<<"$pair"

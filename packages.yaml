@@ -68,6 +68,14 @@ packages:
       brew:
         cask: [memoryanalyzer]
 
+  exiftool:
+    type: cli
+    arch:
+      pacman: [perl-image-exiftool]
+    macos:
+      brew:
+        formula: [exiftool]
+
   eza:
     type: cli
     arch:
