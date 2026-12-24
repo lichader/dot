@@ -1,11 +1,20 @@
 #!/usr/bin/env bash
-# Set the EXIF UTC offset to Melbourne's, leaving the recorded date/time as is.
+# Set the EXIF UTC offset to a timezone's, leaving the recorded date/time as is.
 set -euo pipefail
 
-if (($# == 0)); then
-    echo "Usage: ${0##*/} PHOTO..." >&2
+if (($# < 2)); then
+    echo "Usage: ${0##*/} TIMEZONE PHOTO..." >&2
+    echo "Example: ${0##*/} Australia/Melbourne *.jpg" >&2
     exit 1
 fi
+
+# date silently falls back to UTC for unknown timezones, so check the name first.
+timezone="$1"
+if [[ "$(head -c 4 "/usr/share/zoneinfo/$timezone" 2>/dev/null)" != TZif ]]; then
+    echo "Unknown timezone (expected a name like Australia/Melbourne): $timezone" >&2
+    exit 1
+fi
+shift
 
 # Each EXIF timestamp and the offset tag that belongs to it.
 pairs=(
@@ -22,7 +31,7 @@ for photo in "$@"; do
         value="$(exiv2 -K "$time_tag" -Pv "$photo" 2>/dev/null || true)"
         [[ "$value" =~ ^([0-9]{4}):([0-9]{2}):([0-9]{2})\ ([0-9:]{8}) ]] || continue
         local_time="${BASH_REMATCH[1]}-${BASH_REMATCH[2]}-${BASH_REMATCH[3]} ${BASH_REMATCH[4]}"
-        offset="$(TZ=Australia/Melbourne date -d "$local_time" +%:z)" || continue
+        offset="$(TZ="$timezone" date -d "$local_time" +%:z)" || continue
         edits+=(-M "set $offset_tag Ascii $offset")
     done
     if ((${#edits[@]} == 0)); then
