@@ -45,8 +45,6 @@ return {
             "goimports",
             "gopls",
             "golangci-lint",
-            "pbls",
-            "protolint",
 
             "markdownlint",
             -- python
