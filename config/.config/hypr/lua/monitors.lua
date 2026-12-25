@@ -9,4 +9,4 @@ hl.monitor({ output = "Virtual-1", mode = "3840x2160@60", position = "0x0", scal
 hl.monitor({ output = "DP-1", mode = "preferred", position = "0x0", scale = 1.25 })
 
 -- HDMI-A-1 rotated 270 (transform=1 = 90deg), placed to the right of DP-1.
-hl.monitor({ output = "HDMI-A-1", mode = "preferred", position = "auto", scale = 1.25, transform = 1 })
+hl.monitor({ output = "HDMI-A-1", mode = "preferred", position = "auto", scale = 1.33, transform = 1 })
