@@ -33,6 +33,12 @@ hl.window_rule({ match = { class = "^(steam)$" }, workspace = "5" })
 hl.window_rule({ match = { class = "^(heroic)$" }, workspace = "5" })
 hl.window_rule({ match = { class = "^(lutris)$" }, workspace = "5" })
 hl.window_rule({ match = { class = "^(com.vysp3r.ProtonPlus)$" }, workspace = "5" })
+-- Warcraft III only asks to be maximized; force true fullscreen so VRR applies.
+hl.window_rule({
+	match = { class = "^(warcraft iii.exe)$" },
+	fullscreen = true,
+	suppress_event = "maximize",
+})
 
 -- Comms / notes
 hl.window_rule({ match = { class = "(?i)slack" }, workspace = "8" })
