@@ -96,6 +96,8 @@ hl.config({
 		force_default_wallpaper = -1,
 		disable_hyprland_logo = true,
 		focus_on_activate = true,
+		-- VRR (FreeSync) for fullscreen windows only; 1 = always on, 3 = fullscreen games/video
+		vrr = 2,
 	},
 })
 
